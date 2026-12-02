@@ -51,18 +51,13 @@ in {
         enable = true;
         settings.general.inhibit_screensaver = 0;
       };
-
-      corectrl.enable = true;
     };
 
-    services = {
-      lact.enable = true;
-      sunshine = {
-        enable = true;
-        autoStart = true;
-        capSysAdmin = true;
-        openFirewall = true;
-      };
+    services.sunshine = {
+      enable = true;
+      autoStart = true;
+      capSysAdmin = true;
+      openFirewall = true;
     };
   };
 }
