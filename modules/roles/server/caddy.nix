@@ -45,7 +45,7 @@ in {
           "pkg.jsn.cam/caddy-defender@v0.10.1"
           "github.com/mholt/caddy-l4@v0.1.2"
         ];
-        hash = "sha256-WYX4p+kvyA0wjDJPl2c1zGCkVw3Qx4NaAhJjetRy5TI=";
+        hash = "sha256-NIrbwxOScoeouLlskUPjrZyOAHsN0neI7yLFsoPiTzI=";
       };
       imageFile = pkgs.dockerTools.buildImage {
         name = "caddy";
