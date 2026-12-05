@@ -9,25 +9,22 @@ in {
   options.home-modules.development.languages.typesetting.enable = lib.mkEnableOption "LaTeX, Typst and Markdown tooling";
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs;
-      [
-        tectonic # LaTeX
-        texlab # LaTeX lsp
+    home.packages = with pkgs; [
+      tectonic # LaTeX
+      texlab # LaTeX lsp
 
-        typst # typst
-        tinymist # typst lsp
-        typstyle # typst formatter
+      typst # typst
+      tinymist # typst lsp
+      typstyle # typst formatter
 
-        markdown-oxide # markdown lsp
-        rumdl # markdown lint + format
-        ltex-ls-plus # grammar lsp
+      markdown-oxide # markdown lsp
+      rumdl # markdown lint + format
+      ltex-ls-plus # grammar lsp
 
-        treemd # markdown viewer
-        pandoc # document converter
-        bibiman # BibLaTeX TUI
-        zotero # research sources
-      ]
-      ++ lib.lists.optional (!config.home-modules.desktop.preferLessGuis) typesetter;
+      treemd # markdown viewer
+      pandoc # document converter
+      bibiman # BibLaTeX TUI
+    ];
 
     xdg.configFile = let
       tomlFormat = pkgs.formats.toml {};

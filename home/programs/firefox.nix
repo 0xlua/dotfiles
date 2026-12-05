@@ -14,7 +14,7 @@ lib.mkIf config.home-modules.desktop.enable {
 
   programs.firefox = let
     ext = inputs.firefox-addons.packages.x86_64-linux;
-    extensions = with ext; [bitwarden ublock-origin linkding-extension tridactyl libredirect mailvelope];
+    extensions = with ext; [bitwarden ublock-origin linkding-extension tridactyl mailvelope];
   in {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
