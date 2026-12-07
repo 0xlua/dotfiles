@@ -10,9 +10,10 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
-      zola # static site renderer
       biome # js lsp
       superhtml # html lsp
+      astro-language-server
+      nodejs
     ];
   };
 }
