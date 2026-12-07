@@ -1,5 +1,16 @@
 {
-  services.ssh-agent.enable = true;
+  lib,
+  pkgs,
+  ...
+}: {
+  services.ssh-agent = {
+    enable = true;
+    askpassword = {
+      enable = true;
+      program = lib.getExe pkgs.openssh-askpass;
+    };
+  };
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
