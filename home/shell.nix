@@ -44,6 +44,10 @@
     enableFishIntegration = true;
   };
 
+  programs.ov = {
+    enable = true;
+  };
+
   programs.fish = {
     enable = true;
     interactiveShellInit = ''

@@ -61,8 +61,9 @@
         LANGUAGE = "en_US.UTF-8";
         LC_ALL = "en_US.UTF-8";
         LC_IDENTIFICATION = "en_US.UTF-8";
-        MANPAGER = "nvim +Man!";
+        MANPAGER = "ov --section-delimiter '^[^\s]' --section-header --sidebar-mode=sections";
         DO_NOT_TRACK = "true";
+        PAGER = "ov";
       };
 
       keyboard = {
