@@ -12,6 +12,8 @@ in {
     email = "moin@lua.one"; # TODO: config option in home-modules
   in
     lib.mkIf cfg.enable {
+      home.packages = with pkgs; [gpg-tui];
+
       programs.gpg = {
         enable = true;
         settings.encrypt-to = email;
