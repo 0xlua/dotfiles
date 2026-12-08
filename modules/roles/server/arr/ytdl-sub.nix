@@ -20,8 +20,15 @@ in {
         schedule = "0/6:0";
         readWritePaths = [path];
         subscriptions = {
-          "__preset__" = {overrides.tv_show_directory = path;};
-          "Jellyfin TV Show by Date | Only Recent Archive | Max 2160p" = {
+          "__preset__" = {
+            ytdl_options.format_sort = ["vcodec:h265" "acodec:aac"];
+            overrides = {
+              episode_title = "{title}";
+              episode_plot = "{webpage_url}";
+              tv_show_directory = path;
+            };
+          };
+          "Jellyfin TV Show by Date | Only Recent Archive | Max 1440p" = {
             "Linus Tech Tips" = "https://www.youtube.com/@LinusTechTips";
             "Tom Scott" = "https://www.youtube.com/@TomScottGo";
             "Practical Engineering" = "https://www.youtube.com/@PracticalEngineeringChannel";
