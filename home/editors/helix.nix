@@ -11,6 +11,11 @@
           formatter = {command = "tex-fmt";};
         }
         {
+          name = "typst";
+          language-servers = ["tinymist" "ltex-ls-plus"];
+          auto-format = true;
+        }
+        {
           name = "markdown";
           # language-servers = ["rumdl" "markdown-oxide" "ltex-ls-plus"];
           language-servers = ["rumdl" "markdown-oxide"];
@@ -53,6 +58,11 @@
         rumdl = {
           command = "rumdl";
           args = ["server"];
+        };
+        tinymist.config = {
+          exportPdf = "onSave";
+          formatterProseWrap = true;
+          lint.enabled = true;
         };
         texlab.config.texlab = {
           latexFormatter = "tex-fmt";
