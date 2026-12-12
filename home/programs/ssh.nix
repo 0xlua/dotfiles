@@ -6,7 +6,7 @@
   services.ssh-agent = {
     enable = true;
     askpassword = {
-      enable = true;
+      enable = false;
       program = lib.getExe pkgs.openssh-askpass;
     };
   };
