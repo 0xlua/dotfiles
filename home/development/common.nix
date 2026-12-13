@@ -14,5 +14,9 @@ in {
       just # command runner
       grex # regex generator
     ];
+    programs.direnv = {
+      enable = true;
+      enableGitIntegration = true;
+    };
   };
 }
