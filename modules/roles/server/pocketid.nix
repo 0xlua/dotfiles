@@ -22,7 +22,7 @@ in {
     virtualisation.oci-containers.containers.pocket-id = let
       email = "id@lua.one";
     in {
-      image = "ghcr.io/pocket-id/pocket-id:v2-distroless";
+      image = "ghcr.io/pocket-id/pocket-id:v3";
       labels."io.containers.autoupdate" = "registry";
       user = "1000:100";
       capabilities.ALL = false;
@@ -32,6 +32,7 @@ in {
         ANALYTICS_DISABLED = "true";
         ENCRYPTION_KEY_FILE = "/run/secrets/encryption_key";
         TRUST_PROXY = "true";
+        SMTP_ENABLED = "true";
         SMTP_HOST = "mail.lua.one";
         SMTP_PORT = "465";
         SMTP_FROM = email;
@@ -39,9 +40,8 @@ in {
         SMTP_PASSWORD_FILE = "/run/secrets/smtp_password";
         SMTP_TLS = "tls";
         EMAILS_VERIFIED = "true";
-        # EMAIL_VERIFICATION_ENABLED = "true";
+        # EMAIL_VERIFICATION = "optional";
         EMAIL_LOGIN_NOTIFICATION_ENABLED = "true";
-        EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED = "true";
       };
       extraOptions = [
         "--health-cmd=[\"/app/pocket-id\", \"healthcheck\"]"
@@ -56,6 +56,7 @@ in {
         "/home/lua/podman/pocket-id:/app/data"
         "${config.sops.secrets."pocket_id/key".path}:/run/secrets/encryption_key"
         "${config.sops.secrets."pocket_id/smtp_password".path}:/run/secrets/smtp_password"
+        "pocket-id-cache:/app/cache:U"
       ];
     };
   };
