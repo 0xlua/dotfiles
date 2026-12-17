@@ -41,7 +41,6 @@ in {
         SMTP_TLS = "tls";
         EMAILS_VERIFIED = "true";
         # EMAIL_VERIFICATION = "optional";
-        EMAIL_LOGIN_NOTIFICATION_ENABLED = "true";
       };
       extraOptions = [
         "--health-cmd=[\"/app/pocket-id\", \"healthcheck\"]"
