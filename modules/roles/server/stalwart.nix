@@ -19,7 +19,7 @@ in {
         "path" = "/var/lib/stalwart";
       };
     in {
-      image = "docker.io/stalwartlabs/stalwart:v0.16";
+      image = "docker.io/stalwartlabs/stalwart:v1";
       autoStart = true;
       labels."io.containers.autoupdate" = "registry";
       capabilities = {
@@ -39,7 +39,7 @@ in {
       ports = ["25:25" "465:465" "993:993"];
       volumes = [
         "${stalwart_config}:/etc/stalwart/config.json:ro"
-        "/home/lua/podman/stalwart-data:/var/lib/stalwart:Z"
+        "/home/lua/podman/stalwart:/var/lib/stalwart:Z"
         "/home/lua/podman/caddy/caddy/certificates/acme-v02.api.letsencrypt.org-directory/wildcard_.lua.one:/opt/certificates:ro,idmap=uids=1000-2000-1;gids=100-2000-1"
       ];
     };
