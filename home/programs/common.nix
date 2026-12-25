@@ -98,6 +98,8 @@
 
   programs.numbat.enable = true;
 
+  programs.tealdeer.enable = true;
+
   programs.rbw = {
     enable = true;
     settings = {
