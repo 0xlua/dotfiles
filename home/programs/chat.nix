@@ -64,8 +64,15 @@ in {
             message_user = "replace-pane";
           };
         };
-        buffer.channel.topic = {
-          enabled = true;
+        buffer = {
+          channel.topic.enabled = true;
+          server_messages = {
+            condense.max = 15;
+            join.smart = 900;
+            part.smart = 900; # seconds = 15 min
+            quit.smart = 900;
+            change_nick.smart = 900;
+          };
         };
         servers.soju = {
           nickname = "lua";
