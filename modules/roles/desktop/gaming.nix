@@ -53,6 +53,14 @@ in {
       };
     };
 
+    services.llama-cpp = {
+      enable = false;
+      settings = {
+        batch-size = 512;
+        model = "${config.users.users.lua.home}/Downloads/models/Qwen3.5-9B-Q4_K_M.gguf";
+      };
+    };
+
     services.sunshine = {
       enable = true;
       autoStart = true;
