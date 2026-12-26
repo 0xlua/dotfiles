@@ -17,7 +17,7 @@ in {
 
     virtualisation.oci-containers.containers = {
       paperless = {
-        image = "ghcr.io/paperless-ngx/paperless-ngx:3.0";
+        image = "ghcr.io/paperless-ngx/paperless-ngx:latest";
         autoStart = true;
         dependsOn = ["redis"];
         labels."io.containers.autoupdate" = "registry";
@@ -28,6 +28,7 @@ in {
           USERMAP_GID = "100";
           PAPERLESS_REDIS = "redis://redis:6379";
           PAPERLESS_CONSUMER_POLLING_INTERVAL = "10";
+          PAPERLESS_FILENAME_FORMAT = "{{ owner_username }}/{{ created_year }}/{{ correspondent }}/{{ title }}";
         };
         ports = ["4000:8000"];
         volumes = [
