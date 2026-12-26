@@ -7,7 +7,10 @@
     inherit (config.home-modules.mail) enable;
     extraConfig = {
       hooks.mail-received = "notify-send \"New mail from $AERC_FROM_NAME\" \"$AERC_SUBJECT\"";
-      compose.address-book-cmd = "khard email --parsable --remove-first-line %s";
+      compose = {
+        editor = "hx";
+        address-book-cmd = "khard email --parsable --remove-first-line %s";
+      };
       filters = {
         "text/plain" = "wrap -w 100 | colorize";
         "text/html" = "html | colorize";
