@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "autoconfig": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1771930362,
-        "narHash": "sha256-phTO75u5rqMvFrrNjBecfvPpLyojJvkCDWHkNFU5jK8=",
-        "owner": "thunderbird",
-        "repo": "autoconfig",
-        "rev": "ddd01002de8a037df2bed395059799bb185f5052",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thunderbird",
-        "ref": "prod",
-        "repo": "autoconfig",
-        "type": "github"
-      }
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -113,31 +96,6 @@
         "owner": "ipetkov",
         "repo": "crane",
         "type": "github"
-      }
-    },
-    "dove": {
-      "inputs": {
-        "autoconfig": "autoconfig",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "phoenix": [
-          "phoenix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793496980,
-        "narHash": "sha256-5pVR2bc6mRGmuOYXJZ2HpwQXwJ1bT7PZcYuQfPoJFXw=",
-        "ref": "pages",
-        "rev": "8016a2f68be770e0c70bb20ad5b749f11b9e3cea",
-        "revCount": 993,
-        "type": "git",
-        "url": "https://codeberg.org/celenity/Dove"
-      },
-      "original": {
-        "ref": "pages",
-        "type": "git",
-        "url": "https://codeberg.org/celenity/Dove"
       }
     },
     "firefox-addons": {
@@ -623,7 +581,6 @@
     },
     "root": {
       "inputs": {
-        "dove": "dove",
         "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
         "ironbar": "ironbar",
