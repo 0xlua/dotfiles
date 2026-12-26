@@ -25,7 +25,6 @@ lib.mkIf config.home-modules.mail.enable {
         port = 465;
       };
       gpg = lib.mkIf config.home-modules.gpg.enable {
-        # Note: In Thunderbird the Public Key also has to be imported: Key Manager -> Keyserver -> Discover Keys Online
         key = "0A8B4FCA78F832FA";
         signByDefault = true;
         encryptByDefault = true;
@@ -35,16 +34,6 @@ lib.mkIf config.home-modules.mail.enable {
         sent = "Sent Items";
         drafts = "Drafts";
         trash = "Deleted Items";
-      };
-      thunderbird = {
-        inherit (config.programs.thunderbird) enable;
-        settings = id: {
-          "mail.identity.id_${id}.attachPgpKey" = config.home-modules.gpg.enable;
-          "mail.identity.id_${id}.protectSubject" = false;
-          "mail.identity.id_${id}.compose_html" = false;
-          "mail.identity.id_${id}.reply_on_top" = true;
-        };
-        profiles = ["lua"];
       };
       aerc = {
         inherit (config.programs.aerc) enable;

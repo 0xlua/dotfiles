@@ -15,7 +15,6 @@
     ./ssh.nix
     ./syncthing.nix
     ./terminals.nix
-    ./thunderbird.nix
     ./video.nix
   ];
 }
