@@ -2,6 +2,7 @@
   pkgs,
   config,
   inputs,
+  lib,
   ...
 }: {
   imports = [inputs.sops-nix.homeManagerModules.sops];
@@ -82,6 +83,50 @@
   programs.bottom = {
     enable = true;
     settings = {
+      row = [
+        {
+          ratio = 30;
+          child = [
+            {
+              type = "cpu";
+              ratio = 4;
+            }
+            {
+              type = "gpu";
+              ratio = 4;
+            }
+            (lib.mkIf
+              config.home-modules.laptop.enable
+              {
+                type = "batt";
+                ratio = 2;
+              })
+          ];
+        }
+        {
+          ratio = 40;
+          child = [
+            {
+              ratio = 4;
+              type = "mem";
+            }
+            {
+              ratio = 3;
+              child = [{type = "temp";} {type = "disk";}];
+            }
+          ];
+        }
+        {
+          ratio = 30;
+          child = [
+            {type = "temp";}
+            {
+              type = "proc";
+              default = true;
+            }
+          ];
+        }
+      ];
       flags = {
         temperature_type = "celsius";
         battery = true;
